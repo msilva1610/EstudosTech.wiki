@@ -147,3 +147,11 @@ key_buffer		= 16M
 !includedir /etc/mysql/conf.d/
 
 ```
+## Criando usuário e alterando os privilégios
+
+```
+CREATE USER 'vagrant'@'%' IDENTIFIED BY 'vagrant';
+GRANT ALL PRIVILEGES ON *.* TO 'vagrant'@'%';
+# removendo os privilégios
+mysql -uroot -p -e "DELETE FROM mysql.user WHERE user=''; FLUSH PRIVILEGES";
+```
